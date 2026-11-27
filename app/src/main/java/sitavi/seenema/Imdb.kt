@@ -284,10 +284,12 @@ object Imdb {
         // Titles and plots come back in the device language when IMDb has a
         // translation; anything unsupported silently falls back to English.
         val locale = Locale.getDefault()
-        // IMDb's endpoint only answers requests that carry these site headers.
+        // IMDb's endpoint only answers requests that carry these site headers,
+        // the client name among them since late 2026.
         val request = Request.Builder()
             .url("https://api.graphql.imdb.com/")
             .post(body)
+            .header("x-imdb-client-name", "imdb-web-next-localized")
             .header("Origin", "https://www.imdb.com")
             .header("Referer", "https://www.imdb.com/")
             .header("x-imdb-user-language", locale.toLanguageTag())
